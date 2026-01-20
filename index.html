@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика ядерных процессов</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        window.MathJax = {
+            tex: { 
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <main class="container">
+        <section class="card">
+            <h2>1. 📉 Точный расчет радиоактивного распада</h2>
+            
+            <div class="physics-explanation">
+                <p><strong>Физический закон:</strong> Радиоактивный распад — статистический процесс, описываемый экспоненциальным законом. Каждое нестабильное ядро имеет постоянную вероятность распада в единицу времени.</p>
+                <div class="formula-block">
+                    <p class="formula">Основное уравнение: $N(t) = N_0 e^{-\lambda t}$</p>
+                    <p class="formula">Связь с периодом полураспада: $T_{1/2} = \dfrac{\ln 2}{\lambda}$</p>
+                    <p class="formula">Активность: $A(t) = \lambda N(t) = -\dfrac{dN}{dt}$</p>
+                </div>
+            </div>
+            
+            <div class="isotope-selector">
+                <h3>Выберите изотоп для моделирования:</h3>
+                <div class="isotope-buttons">
+                    <button class="isotope-btn active" data-isotope="U235" data-halflife="7.04e8" data-decay="alpha" data-energy="4.68">U-235 (α)</button>
+                    <button class="isotope-btn" data-isotope="U238" data-halflife="4.468e9" data-decay="alpha" data-energy="4.27">U-238 (α)</button>
+                    <button class="isotope-btn" data-isotope="Pu239" data-halflife="2.41e4" data-decay="alpha" data-energy="5.24">Pu-239 (α)</button>
+                    <button class="isotope-btn" data-isotope="Ra226" data-halflife="1600" data-decay="alpha" data-energy="4.87">Ra-226 (α)</button>
+                    <button class="isotope-btn" data-isotope="Co60" data-halflife="5.271" data-decay="beta" data-energy="2.82">Co-60 (β⁻)</button>
+                    <button class="isotope-btn" data-isotope="Cs137" data-halflife="30.08" data-decay="beta" data-energy="1.18">Cs-137 (β⁻)</button>
+                </div>
+                <div class="isotope-info">
+                    <p><strong id="currentIsotope">Уран-235</strong>: 
+                        <span id="isotopeDecayType">α-распад</span>, 
+                        <span id="isotopeHalfLife">T₁/₂ = 7.04×10⁸ лет</span>, 
+                        <span id="isotopeEnergy">E = 4.68 МэВ</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label for="initialNuclei">Начальное количество ядер ($N_0$):</label>
+                    <input type="range" id="initialNuclei" min="1e3" max="1e6" value="1e5" step="1e3">
+                    <span id="initialNucleiValue">1.00×10⁵</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="timeScale">Время моделирования:</label>
+                    <input type="range" id="timeScale" min="0" max="10" value="5" step="0.1">
+                    <span id="timeScaleValue">5 периодов полураспада</span>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="decayChart"></canvas>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4>Параметры распада</h4>
+                    <p>Постоянная распада (λ): <span id="decayConstant">9.85×10⁻¹⁰ год⁻¹</span></p>
+                    <p>Среднее время жизни (τ): <span id="meanLifetime">1.02×10⁹ лет</span></p>
+                </div>
+                <div class="result-card">
+                    <h4>Текущее состояние</h4>
+                    <p>Осталось ядер: <span id="remainingNuclei">5.00×10⁴</span></p>
+                    <p>Активность: <span id="currentActivity">4.92×10⁻⁵ Бк</span></p>
+                </div>
+                <div class="result-card">
+                    <h4>Интегральные величины</h4>
+                    <p>Распалось ядер: <span id="decayedNuclei">5.00×10⁴</span></p>
+                    <p>Выделилось энергии: <span id="releasedEnergy">3.74×10⁻¹¹ Дж</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 2: Цепная реакция деления -->
+        <section class="card">
+            <h2>2. ⚡ Цепная реакция деления урана-235</h2>
+            
+            <div class="physics-explanation">
+                <p><strong>Физический процесс:</strong> Нейтрон, поглощенный ядром <sup>235</sup>U, вызывает его деление на два осколка с выделением 2-3 нейтронов и ~200 МэВ энергии.</p>
+                <div class="reaction-equation">
+                    $$ ^{235}_{92}\text{U} + n \rightarrow ^{236}_{92}\text{U}^* \rightarrow \text{X} + \text{Y} + 2.5n + \text{энергия} $$
+                </div>
+                <div class="formula-block">
+                    <p class="formula">Уравнение размножения: $\dfrac{dN}{dt} = \dfrac{k_\text{эфф} - 1}{\tau} N(t)$</p>
+                    <p class="formula">Решение: $N(t) = N_0 \exp\left(\dfrac{k-1}{\tau}t\right)$</p>
+                    <p class="formula">Критическое состояние: $k_\text{эфф} = 1$</p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label for="kEffective">Эффективный коэффициент размножения ($k_\text{эфф}$):</label>
+                    <input type="range" id="kEffective" min="0.5" max="2.5" value="1.8" step="0.01">
+                    <span id="kEffectiveValue">1.80</span>
+                    <div class="regime-indicator">
+                        <span class="regime subcritical" id="regimeSub">k &lt; 1 (затухание)</span>
+                        <span class="regime critical" id="regimeCrit">k = 1 (стационарный)</span>
+                        <span class="regime supercritical" id="regimeSuper">k &gt; 1 (развитие)</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label for="neutronGenerationTime">Время поколения нейтронов (τ):</label>
+                    <input type="range" id="neutronGenerationTime" min="-8" max="-5" value="-6.5" step="0.1">
+                    <span id="neutronGenerationValue">3.16×10⁻⁷ с (быстрые нейтроны)</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="initialNeutrons">Начальное число нейтронов ($N_0$):</label>
+                    <input type="range" id="initialNeutrons" min="1" max="1000" value="1" step="1">
+                    <span id="initialNeutronsValue">1</span>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="chainReactionChart"></canvas>
+            </div>
+            
+            <div class="critical-mass-section">
+                <h3>🧮 Расчет критических параметров для U-235</h3>
+                
+                <div class="calculator">
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label for="materialDensity">Плотность (г/см³):</label>
+                            <input type="number" id="materialDensity" value="18.9" step="0.1" min="1" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="neutronMultiplication">Коэффициент размножения (k<sub>∞</sub>):</label>
+                            <input type="number" id="neutronMultiplication" value="2.08" step="0.01" min="1" max="3">
+                        </div>
+                        <div class="input-group">
+                            <label for="neutronDiffusion">Коэффициент диффузии (D):</label>
+                            <input type="number" id="neutronDiffusion" value="0.96" step="0.01" min="0.1" max="2">
+                        </div>
+                        <button id="calculateCritical">Рассчитать критические параметры</button>
+                    </div>
+                    
+                    <div class="calc-results">
+                        <h4>Результаты расчета:</h4>
+                        <div class="results">
+                            <p><strong>Критический радиус:</strong> <span id="criticalRadius">8.5 см</span></p>
+                            <p><strong>Критическая масса (без отражателя):</strong> <span id="criticalMass">52 кг</span></p>
+                            <p><strong>Критическая масса (с отражателем):</strong> <span id="criticalMassReflected">15 кг</span></p>
+                            <p class="note">Расчет по формуле для сферы: $R_{крит} = \pi \sqrt{\dfrac{D}{(k_\infty - 1)\Sigma_a}}$</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 3: Энергетический выход -->
+        <section class="card">
+            <h2>3. 💥 Энергетический выход ядерных процессов</h2>
+            
+            <div class="physics-explanation">
+                <p><strong>Физика энерговыделения:</strong> При делении одного ядра U-235 выделяется ~200 МэВ энергии. Основные каналы: кинетическая энергия осколков (168 МэВ), энергия нейтронов (5 МэВ), γ-излучение (7 МэВ), β-распад осколков (20 МэВ).</p>
+            </div>
+            
+            <div class="energy-calculator">
+                <h3>Калькулятор энергии ядерного взрыва</h3>
+                
+                <div class="calculator-controls">
+                    <div class="control-group">
+                        <label for="fissileMass">Масса делящегося материала (кг):</label>
+                        <input type="range" id="fissileMass" min="1" max="100" value="15" step="1">
+                        <span id="fissileMassValue">15 кг U-235</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="fissionEfficiency">Эффективность деления (%):</label>
+                        <input type="range" id="fissionEfficiency" min="1" max="100" value="20" step="1">
+                        <span id="fissionEfficiencyValue">20%</span>
+                        <p class="note">В реальных устройствах: 1-20% для пушечной схемы, до 40% для имплозивной</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="energyPerFission">Энергия на одно деление:</label>
+                        <select id="energyPerFission">
+                            <option value="3.2e-11">U-235 (200 МэВ = 3.2×10⁻¹¹ Дж)</option>
+                            <option value="3.36e-11">Pu-239 (210 МэВ = 3.36×10⁻¹¹ Дж)</option>
+                            <option value="3.14e-11">U-233 (196 МэВ = 3.14×10⁻¹¹ Дж)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="calculateEnergy">Рассчитать энерговыделение</button>
+                </div>
+                
+                <div class="energy-results">
+                    <h4>Результаты расчета:</h4>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h5>Количество делений</h5>
+                            <p class="big-number"><span id="totalFissions">7.70×10²⁴</span></p>
+                            <p>Атомов U-235 распалось</p>
+                        </div>
+                        <div class="result-card">
+                            <h5>Выделенная энергия</h5>
+                            <p class="big-number"><span id="totalEnergyJ">2.46×10¹⁴ Дж</span></p>
+                            <p><span id="totalEnergyTJ">246 ТДж</span></p>
+                        </div>
+                        <div class="result-card">
+                            <h5>Тротиловый эквивалент</h5>
+                            <p class="big-number"><span id="tntEquivalent">58.8 кт</span></p>
+                            <p>1 кт = 4.184×10¹² Дж</p>
+                        </div>
+                        <div class="result-card">
+                            <h5>Температура</h5>
+                            <p class="big-number"><span id="fireballTemp">10⁷ К</span></p>
+                            <p>В эпицентре взрыва</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="energy-comparison">
+                <h3>Сравнение энерговыделения</h3>
+                <div class="chart-container">
+                    <canvas id="energyComparisonChart"></canvas>
+                </div>
+                <p class="note">Ядерные реакции высвобождают в миллионы раз больше энергии на единицу массы по сравнению с химическими реакциями.</p>
+            </div>
+        </section>
+
+        <!-- Раздел 4: Динамика цепной реакции -->
+        <section class="card">
+            <h2>4. 📊 Динамика цепной реакции по поколениям</h2>
+            
+            <div class="physics-explanation">
+                <p><strong>Дискретная модель:</strong> Цепная реакция можно рассматривать как последовательность поколений нейтронов. Каждое поколение длится время τ (время от рождения нейтрона до поглощения с делением).</p>
+                <div class="formula-block">
+                    <p class="formula">Рекуррентное соотношение: $N_{n+1} = k \cdot N_n$</p>
+                    <p class="formula">Решение: $N_n = N_0 \cdot k^n$</p>
+                    <p class="formula">Время реакции: $t = n \cdot \tau$</p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label for="generationsK">Коэффициент размножения ($k$):</label>
+                    <input type="range" id="generationsK" min="0.5" max="3.0" value="2.4" step="0.1">
+                    <span id="generationsKValue">2.4</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="maxGenerations">Максимальное число поколений:</label>
+                    <input type="range" id="maxGenerations" min="5" max="30" value="15" step="1">
+                    <span id="maxGenerationsValue">15</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="neutronsPerFission">Нейтронов на деление:</label>
+                    <select id="neutronsPerFission">
+                        <option value="2.43">U-235 (2.43)</option>
+                        <option value="2.87">Pu-239 (2.87)</option>
+                        <option value="2.50">U-233 (2.50)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="charts-row">
+                <div class="chart-wrapper">
+                    <h4>Количество нейтронов</h4>
+                    <canvas id="neutronGenerationsChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h4>Накопленная энергия</h4>
+                    <canvas id="energyGenerationsChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="time-scale-info">
+                <h4>Временные масштабы ядерного взрыва:</h4>
+                <ul>
+                    <li><strong>0-0.1 мкс:</strong> Начало цепной реакции</li>
+                    <li><strong>0.1-1 мкс:</strong> Развитие цепной реакции</li>
+                    <li><strong>1-10 мкс:</strong> Максимальная мощность</li>
+                    <li><strong>10-100 мкс:</strong> Расширение огненного шара</li>
+                    <li><strong>100-1000 мкс:</strong> Формирование ударной волны</li>
+                </ul>
+                <p class="note">Весь процесс ядерного взрыва завершается за ~1 миллисекунду.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-note">Использованы реальные физические константы из справочников по ядерной физике</p>
+            <div class="physical-constants">
+                <p><strong>Использованные константы:</strong> 
+                    N<sub>A</sub> = 6.022×10²³ моль⁻¹, 
+                    1 эВ = 1.602×10⁻¹⁹ Дж, 
+                    1 МэВ = 10⁶ эВ, 
+                    1 Бк = 1 распад/с, 
+                    1 Ки = 3.7×10¹⁰ Бк
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

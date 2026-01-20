@@ -1,0 +1,587 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f1f5f9;
+    line-height: 1.6;
+    min-height: 100vh;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+    color: white;
+    padding: 2.5rem 0;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    border-bottom: 4px solid #3b82f6;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Карточки */
+.card {
+    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card h2 {
+    color: #60a5fa;
+    margin-bottom: 1.8rem;
+    font-size: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 1rem;
+}
+
+/* Физические объяснения */
+.physics-explanation {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border-left: 4px solid #3b82f6;
+    border-right: 4px solid #3b82f6;
+}
+
+.physics-explanation p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.reaction-equation {
+    text-align: center;
+    font-size: 1.4rem;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 10px;
+    border: 1px solid #475569;
+}
+
+/* Формулы */
+.formula-block {
+    background: rgba(15, 23, 42, 0.9);
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    border: 1px solid #475569;
+}
+
+.formula {
+    font-size: 1.2rem;
+    color: #93c5fd;
+    margin: 1rem 0;
+    padding: 1rem 1.5rem;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 8px;
+    border-left: 4px solid #f59e0b;
+    font-family: 'Times New Roman', serif;
+}
+
+/* Выбор изотопов */
+.isotope-selector {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid #475569;
+}
+
+.isotope-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 1.5rem 0;
+}
+
+.isotope-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #475569;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+    font-size: 1rem;
+    border: 2px solid transparent;
+}
+
+.isotope-btn:hover {
+    background: #64748b;
+    transform: translateY(-2px);
+}
+
+.isotope-btn.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    border-color: #60a5fa;
+}
+
+.isotope-info {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 8px;
+    border: 1px solid #475569;
+}
+
+.isotope-info p {
+    font-size: 1.1rem;
+    color: #93c5fd;
+}
+
+/* Управление */
+.controls {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    border: 1px solid #475569;
+}
+
+.control-group {
+    margin-bottom: 2rem;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 1rem;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(to right, #475569, #64748b);
+    outline: none;
+    -webkit-appearance: none;
+    margin: 15px 0;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 3px solid #3b82f6;
+    transition: all 0.2s;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #dbeafe;
+}
+
+.control-group span {
+    display: inline-block;
+    margin-left: 1.5rem;
+    font-weight: bold;
+    color: #60a5fa;
+    font-size: 1.2rem;
+    min-width: 120px;
+}
+
+/* Индикатор режимов */
+.regime-indicator {
+    display: flex;
+    gap: 15px;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.regime {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+    flex: 1;
+    text-align: center;
+    min-width: 200px;
+}
+
+.regime.subcritical {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.regime.critical {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+}
+
+.regime.supercritical {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.regime.active {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Графики */
+.chart-container {
+    position: relative;
+    height: 450px; /* Фиксированная высота */
+    margin: 2.5rem 0;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #475569;
+    overflow: hidden; /* Важно: предотвращаем выход за границы */
+}
+
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.chart-wrapper {
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #475569;
+    height: 400px; /* Фиксированная высота для графиков в ряду */
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-wrapper h4 {
+    color: #60a5fa;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+/* Результаты */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.result-card {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 1.8rem;
+    border-radius: 12px;
+    border: 1px solid #475569;
+    transition: all 0.3s;
+}
+
+.result-card:hover {
+    border-color: #3b82f6;
+    transform: translateY(-3px);
+}
+
+.result-card h4 {
+    color: #60a5fa;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #475569;
+    padding-bottom: 0.5rem;
+}
+
+.result-card h5 {
+    color: #93c5fd;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.result-card p {
+    margin: 0.5rem 0;
+    color: #cbd5e1;
+}
+
+.result-card .big-number {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #60a5fa;
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+}
+
+/* Калькуляторы */
+.calculator, .energy-calculator {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    border: 1px solid #475569;
+}
+
+.calc-inputs, .calculator-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.input-group label {
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.input-group input, .input-group select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-self: end;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.calc-results, .energy-results {
+    background: rgba(15, 23, 42, 0.9);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #475569;
+}
+
+/* Примечания */
+.note {
+    font-style: italic;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+}
+
+.time-scale-info ul {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.time-scale-info li {
+    margin: 0.8rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #cbd5e1;
+}
+
+.time-scale-info li:before {
+    content: "•";
+    color: #3b82f6;
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -3px;
+}
+
+/* Футер */
+footer {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    padding: 2.5rem 0;
+    text-align: center;
+    margin-top: 4rem;
+    border-top: 4px solid #3b82f6;
+}
+
+footer p {
+    color: #94a3b8;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.footer-note {
+    font-size: 1rem;
+    color: #64748b;
+    margin-top: 1rem;
+}
+
+.physical-constants {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #334155;
+}
+
+.physical-constants p {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .card {
+        padding: 1.5rem;
+    }
+    
+    .card h2 {
+        font-size: 1.6rem;
+    }
+    
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .isotope-buttons {
+        flex-direction: column;
+    }
+    
+    .regime-indicator {
+        flex-direction: column;
+    }
+    
+    .control-group span {
+        display: block;
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+    
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calc-inputs, .calculator-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Научный стиль */
+select {
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+select option {
+    background: #1e293b;
+    color: white;
+}
+
+.chart-wrapper canvas {
+    flex: 1; /* Занимает всю доступную высоту */
+    width: 100% !important; /* Важно для Chart.js */
+    height: 100% !important;
+}
+
+/* Исправления для адаптивности */
+@media (max-width: 768px) {
+    .chart-container {
+        height: 350px; /* Меньшая высота на мобильных */
+    }
+    
+    .chart-wrapper {
+        height: 350px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 480px) {
+    .chart-container {
+        height: 300px;
+        padding: 1rem;
+    }
+    
+    .chart-wrapper {
+        height: 300px;
+        padding: 1rem;
+    }
+}
+
+/* Предотвращаем растягивание страницы */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+main {
+    overflow: hidden; /* Предотвращаем выход контента */
+}
